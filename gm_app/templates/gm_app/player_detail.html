@@ -1,0 +1,37 @@
+{% extends "gm_app/base.html" %}
+{% block title %}{{ player.display_name }} — CP20 GM{% endblock %}
+{% block content %}
+<h1>🎮 {{ player.display_name }}</h1>
+<p class="dim mb">Telegram ID: {{ player.telegram_id }} · Зарегистрирован: {{ player.created_at|date:"d.m.Y H:i" }}</p>
+
+{% if characters %}
+  {% for char in characters %}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2>🔫 {{ char.name }}</h2>
+        <div style="margin-bottom:10px;">
+          <span class="badge badge-blue">{{ char.role }}</span>&nbsp;
+          <span class="badge badge-yellow">{{ char.rank }}</span>
+        </div>
+        <p style="font-size:12px;color:#808090;line-height:1.8;">
+          {% for stat, val in char.stats.items %}
+            <span class="text-green">{{ stat }}</span>:<strong>{{ val }}</strong>&nbsp;&nbsp;
+          {% endfor %}
+        </p>
+        {% if char.notes %}
+          <p class="mt" style="font-size:13px;">📝 {{ char.notes }}</p>
+        {% endif %}
+        <p class="dim" style="font-size:11px;margin-top:10px;">Создан: {{ char.created_at|date:"d.m.Y H:i" }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="card">
+    <p class="dim">У этого игрока пока нет персонажей.</p>
+  </div>
+{% endif %}
+
+<a href="{% url 'gm_app:players' %}" class="btn">← Назад к игрокам</a>
+{% endblock %}

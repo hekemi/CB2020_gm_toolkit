@@ -1,0 +1,42 @@
+{% extends "gm_app/base.html" %}
+{% block title %}Игроки — CP20 GM{% endblock %}
+{% block content %}
+<h1>👥 ИГРОКИ</h1>
+
+<div class="card">
+  {% if players %}
+  <table>
+    <thead>
+      <tr>
+        <th>Telegram ID</th>
+        <th>Никнейм</th>
+        <th>Имя</th>
+        <th>Персонажей</th>
+        <th>Зарегистрирован</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for player in players %}
+      <tr>
+        <td class="dim">{{ player.telegram_id }}</td>
+        <td class="text-green">{{ player.username|default:"—" }}</td>
+        <td>{{ player.first_name|default:"—" }}</td>
+        <td>
+          <span class="badge {% if player.characters.count > 0 %}badge-green{% else %}badge-red{% endif %}">
+            {{ player.characters.count }}
+          </span>
+        </td>
+        <td class="dim">{{ player.created_at|date:"d.m.Y" }}</td>
+        <td>
+          <a href="{% url 'gm_app:player_detail' player.telegram_id %}" class="btn btn-sm">Открыть</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="dim">Игроков пока нет. Они появятся здесь, когда напишут боту в Telegram.</p>
+  {% endif %}
+</div>
+{% endblock %}

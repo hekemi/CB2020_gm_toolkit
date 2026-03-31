@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CP20 GM Toolkit{% endblock %}</title>
+  <style>
+    /* ── Cyberpunk dark theme ───────────────────────────────────────── */
+    :root {
+      --bg:       #0a0a0f;
+      --bg-card:  #10101a;
+      --bg-nav:   #0d0d18;
+      --green:    #00ff41;
+      --red:      #ff2d55;
+      --yellow:   #ffd700;
+      --blue:     #00bfff;
+      --text:     #c8c8d8;
+      --dim:      #606070;
+      --border:   #1e1e32;
+      --font:     'Courier New', 'Lucida Console', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      min-height: 100vh;
+    }
+    /* ── Navigation ─────────────────────────────────────────────────── */
+    nav {
+      background: var(--bg-nav);
+      border-bottom: 1px solid var(--green);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      height: 52px;
+      gap: 24px;
+    }
+    nav .logo {
+      color: var(--green);
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-shadow: 0 0 8px var(--green);
+    }
+    nav a {
+      color: var(--dim);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color .15s;
+    }
+    nav a:hover, nav a.active { color: var(--green); }
+    nav .spacer { flex: 1; }
+    nav .user { color: var(--dim); font-size: 12px; }
+    /* ── Layout ──────────────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+    h1 { color: var(--green); font-size: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+    h2 { color: var(--yellow); font-size: 15px; margin-bottom: 16px; }
+    h3 { color: var(--blue); font-size: 13px; margin-bottom: 10px; }
+    /* ── Cards ───────────────────────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-card .value { font-size: 36px; color: var(--green); }
+    .stat-card .label { color: var(--dim); font-size: 12px; margin-top: 4px; }
+    /* ── Tables ──────────────────────────────────────────────────────── */
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    tr:hover td { background: #13131f; }
+    /* ── Buttons ─────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--green);
+      border-radius: 3px;
+      color: var(--green);
+      background: transparent;
+      font-family: var(--font);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    .btn:hover { background: var(--green); color: var(--bg); }
+    .btn-red { border-color: var(--red); color: var(--red); }
+    .btn-red:hover { background: var(--red); color: #fff; }
+    .btn-yellow { border-color: var(--yellow); color: var(--yellow); }
+    .btn-yellow:hover { background: var(--yellow); color: var(--bg); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+    /* ── Forms ───────────────────────────────────────────────────────── */
+    input, select {
+      background: #13131f;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      padding: 8px 12px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    input:focus, select:focus { border-color: var(--green); }
+    .form-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    label { color: var(--dim); font-size: 12px; }
+    /* ── Badges ──────────────────────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .badge-green  { background: #00ff4120; color: var(--green); border: 1px solid var(--green); }
+    .badge-red    { background: #ff2d5520; color: var(--red);   border: 1px solid var(--red); }
+    .badge-yellow { background: #ffd70020; color: var(--yellow);border: 1px solid var(--yellow); }
+    .badge-blue   { background: #00bfff20; color: var(--blue);  border: 1px solid var(--blue); }
+    /* ── Messages ────────────────────────────────────────────────────── */
+    .messages { list-style: none; margin-bottom: 16px; }
+    .messages li {
+      padding: 10px 16px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      border-left: 3px solid var(--green);
+      background: #00ff4110;
+      color: var(--text);
+    }
+    /* ── Result box ──────────────────────────────────────────────────── */
+    .result-box {
+      background: #0d0d18;
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      padding: 18px 20px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+    .result-box .total { color: var(--green); font-size: 22px; font-weight: bold; }
+    /* ── Misc ────────────────────────────────────────────────────────── */
+    .dim { color: var(--dim); }
+    .text-green { color: var(--green); }
+    .text-red   { color: var(--red); }
+    .text-yellow{ color: var(--yellow); }
+    .mt { margin-top: 20px; }
+    .mb { margin-bottom: 20px; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--green); }
+    hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="{% url 'gm_app:dashboard' %}" class="logo">◈ CP20-GM</a>
+  <a href="{% url 'gm_app:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}class="active"{% endif %}>Дашборд</a>
+  <a href="{% url 'gm_app:players' %}"   {% if request.resolver_match.url_name == 'players' %}class="active"{% endif %}>Игроки</a>
+  <a href="{% url 'gm_app:tools' %}"     {% if request.resolver_match.url_name == 'tools' %}class="active"{% endif %}>Инструменты</a>
+  <a href="/admin/"                       target="_blank">Админ ↗</a>
+  <span class="spacer"></span>
+  {% if user.is_authenticated %}
+    <span class="user">{{ user.username }}</span>
+    <a href="{% url 'gm_app:logout' %}">Выйти</a>
+  {% endif %}
+</nav>
+
+<div class="container">
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

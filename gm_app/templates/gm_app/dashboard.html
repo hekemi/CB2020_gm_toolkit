@@ -1,0 +1,49 @@
+{% extends "gm_app/base.html" %}
+{% block title %}Дашборд — CP20 GM{% endblock %}
+{% block content %}
+<h1>◈ ДАШБОРД</h1>
+
+<div class="card-grid">
+  <div class="stat-card">
+    <div class="value">{{ player_count }}</div>
+    <div class="label">ИГРОКОВ</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ character_count }}</div>
+    <div class="label">ПЕРСОНАЖЕЙ</div>
+  </div>
+</div>
+
+<h2>Последние персонажи</h2>
+<div class="card">
+  {% if recent_characters %}
+  <table>
+    <thead>
+      <tr><th>Имя</th><th>Роль</th><th>Ранг</th><th>Игрок</th><th>Создан</th></tr>
+    </thead>
+    <tbody>
+      {% for char in recent_characters %}
+      <tr>
+        <td class="text-green">{{ char.name }}</td>
+        <td>{{ char.role }}</td>
+        <td><span class="badge badge-yellow">{{ char.rank }}</span></td>
+        <td>
+          <a href="{% url 'gm_app:player_detail' char.tg_user.telegram_id %}">
+            {{ char.tg_user.display_name }}
+          </a>
+        </td>
+        <td class="dim">{{ char.created_at|date:"d.m.Y H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="dim">Персонажей пока нет. Игроки создают их через Telegram-бота.</p>
+  {% endif %}
+</div>
+
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+  <a href="{% url 'gm_app:players' %}" class="btn">👥 Все игроки</a>
+  <a href="{% url 'gm_app:tools' %}" class="btn btn-yellow">🛠 Инструменты</a>
+</div>
+{% endblock %}

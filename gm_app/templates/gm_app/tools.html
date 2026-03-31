@@ -1,0 +1,99 @@
+{% extends "gm_app/base.html" %}
+{% block title %}Инструменты — CP20 GM{% endblock %}
+{% block content %}
+<h1>🛠 ИНСТРУМЕНТЫ ГМ</h1>
+
+<div class="tools-grid">
+
+  <!-- DICE ROLLER -->
+  <div class="card">
+    <h3>🎲 Бросок кубиков</h3>
+    <form method="get" action="">
+      <input type="hidden" name="tool" value="roll">
+      <div class="form-row">
+        <input type="text" name="notation" value="{{ request.GET.notation }}" placeholder="1d10  2d6+3  3d10-2" style="flex:1;min-width:120px;">
+        <button type="submit" class="btn btn-sm">Бросить</button>
+      </div>
+      <div class="dim" style="font-size:11px;">Формат: NdX+Y  (1d10, 2d6+3, 3d10-2)</div>
+    </form>
+    {% if tool == "roll" and result %}
+      <div class="result-box mt">
+        <div>{{ result.data.notation }}: [{{ result.data.rolls|join:" + " }}]
+        {% if result.data.modifier > 0 %} + {{ result.data.modifier }}{% elif result.data.modifier < 0 %} - {{ result.data.modifier|cut:"-" }}{% endif %}</div>
+        <div class="total">= {{ result.data.total }}</div>
+      </div>
+    {% endif %}
+    {% if tool == "roll" and error %}<p class="text-red mt">❌ {{ error }}</p>{% endif %}
+  </div>
+
+  <!-- NPC GENERATOR -->
+  <div class="card">
+    <h3>👤 Генератор НПС</h3>
+    <form method="get" action="">
+      <input type="hidden" name="tool" value="npc">
+      <div class="form-row">
+        <select name="role" style="flex:1;">
+          <option value="">Случайная роль</option>
+          {% for r in roles %}<option value="{{ r }}" {% if request.GET.role == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="btn btn-sm">Создать</button>
+      </div>
+    </form>
+    {% if tool == "npc" and result %}
+      <div class="result-box mt" style="font-size:12px;">
+<strong class="text-green">{{ result.data.name }}</strong> aka <em>{{ result.data.handle }}</em>
+<span class="badge badge-blue">{{ result.data.role }}</span> <span class="badge badge-yellow">{{ result.data.rank }}</span>
+
+{% for stat, val in result.data.stats.items %}<span class="text-green">{{ stat }}</span>:{{ val }}  {% endfor %}
+
+👤 {{ result.data.build }}, {{ result.data.hair }} hair, {{ result.data.eyes }} eyes
+🔩 {{ result.data.cyberware }}
+🎒 {{ result.data.gear|join:", " }}
+
+🧠 {{ result.data.personality }} · 🎯 {{ result.data.motivation }}</div>
+    {% endif %}
+  </div>
+
+  <!-- ENCOUNTER -->
+  <div class="card">
+    <h3>⚠️ Случайный энкаунтер</h3>
+    <form method="get" action="">
+      <input type="hidden" name="tool" value="encounter">
+      <div class="form-row">
+        <select name="danger" style="flex:1;">
+          <option value="">Случайный уровень</option>
+          {% for d in danger_levels %}<option value="{{ d }}" {% if request.GET.danger == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="btn btn-sm">Бросить</button>
+      </div>
+    </form>
+    {% if tool == "encounter" and result %}
+      <div class="result-box mt" style="font-size:12px;">
+<span class="badge badge-red">{{ result.data.danger_level|upper }}</span>
+📍 {{ result.data.location }}  🕐 {{ result.data.time_of_day }}  🌧 {{ result.data.weather }}
+
+{{ result.data.description }}</div>
+    {% endif %}
+  </div>
+
+  <!-- LOOT -->
+  <div class="card">
+    <h3>💰 Лут</h3>
+    <form method="get" action="">
+      <input type="hidden" name="tool" value="loot">
+      <div class="form-row">
+        <select name="wealth" style="flex:1;">
+          {% for w in wealth_levels %}<option value="{{ w }}" {% if request.GET.wealth == w %}selected{% endif %}>{{ w }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="btn btn-sm">Сгенерировать</button>
+      </div>
+    </form>
+    {% if tool == "loot" and result %}
+      <div class="result-box mt" style="font-size:12px;">
+{% for item in result.data.items %}• {{ item }}
+{% endfor %}• {{ result.data.eurodollars }}eb (наличные)</div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
